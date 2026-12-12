@@ -1,13 +1,15 @@
-#ifndef ARCHIVER_UTILS_H
+п»ї#ifndef ARCHIVER_UTILS_H
 #define ARCHIVER_UTILS_H
 
-// структура Event для записей
+// СЃС‚СЂСѓРєС‚СѓСЂР° Event РґР»СЏ Р·Р°РїРёСЃРµР№
 typedef struct Event {
-	char h[3]; // часы (3-й символ для /0)
-	char m[3]; // минуты
-	int node; // номер узла
-	int connections; // номер соеденения
-	int load; // числовой код загрузки данных
+	char h[3]; // С‡Р°СЃС‹ (3-Р№ СЃРёРјРІРѕР» РґР»СЏ /0)
+	char m[3]; // РјРёРЅСѓС‚С‹
+	int node; // РЅРѕРјРµСЂ СѓР·Р»Р°
+	int connections; // РЅРѕРјРµСЂ СЃРѕРµРґРµРЅРµРЅРёСЏ
+	int load; // С‡РёСЃР»РѕРІРѕР№ РєРѕРґ Р·Р°РіСЂСѓР·РєРё РґР°РЅРЅС‹С…
 } Event;
+
+Event input_log(void);
 
 #endif
