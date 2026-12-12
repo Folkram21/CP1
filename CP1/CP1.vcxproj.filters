@@ -27,6 +27,9 @@
     <ClCompile Include="check_regulation.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="rem_dupl.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="archiver_utils.h">
