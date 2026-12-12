@@ -11,7 +11,7 @@ Event input_log(void) {
 	int connections;
 	int load;
 
-	printf("Формат - hour minute node connections load\n");
+	printf("Формат: hour minute node connections load -> ");
 	scanf("%2s %2s %d %d %d", hour, minute, &node, &connections, &load);
 
 	// копирование значения для структуры
