@@ -3,7 +3,7 @@
 #include <locale.h>
 #include "archiver_utils.h"
 
-#define BUFF_SIZE 10
+#define BUFF_SIZE 100
 
 int main() {
 
@@ -31,16 +31,16 @@ int main() {
 		}
 		else if (line[0] == 'y') {
 			buffer[i] = create_log(); // вставляем созданный лог
-			printf("Заполненость - %d", check_regulation(buffer, BUFF_SIZE));; // проверяем заполненость
+			printf("Заполненость - %d", check_regulation(buffer, BUFF_SIZE)); // проверяем заполненость
 			printf("\n");
 		}
 		else {
 			printf("Неизвестная команда.Повторите ввод.\n\n");
 			i--;
 		}
-
-		buffer_content(buffer, BUFF_SIZE);
 	}
+
+	buffer_content(buffer, BUFF_SIZE);
 
 	return 0;
 }
