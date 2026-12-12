@@ -1,0 +1,23 @@
+#define _CRT_SECURE_NO_WARNINGS
+#include "archiver_utils.h"
+#include <stdio.h>
+#include <stdlib.h>
+
+// архивация в файл
+int arch2file(Event* buffer, int buff_size) {
+
+	FILE* file;
+
+	file = fopen("X:/arch.txt", "w"); // путь для файла
+
+	for (int i = 0; i < buff_size; i++) {
+		if (buffer[i].valid == 1) {
+			fprintf(file, "%2s:%2s %d %d %d\n",
+				buffer[i].h, buffer[i].m, buffer[i].node,
+				buffer[i].connections, buffer[i].load);
+		}
+	}
+
+	fclose(file);
+
+}

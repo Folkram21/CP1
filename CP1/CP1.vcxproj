@@ -127,6 +127,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="arch2file.c" />
     <ClCompile Include="Archiver.c" />
     <ClCompile Include="buffer_content.c" />
     <ClCompile Include="check_regulation.c" />

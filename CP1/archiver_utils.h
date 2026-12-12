@@ -15,5 +15,6 @@ Event create_log(void);
 void buffer_content(Event* buffer, int buff_size);
 int check_regulation(Event* buffer, int buff_size);
 int rem_dupl(Event* buffer, int buff_size);
+int arch2file(Event* buffer, int buff_size);
 
 #endif

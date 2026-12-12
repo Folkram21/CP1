@@ -31,7 +31,11 @@ int main() {
 		}
 		else if (line[0] == 'y') {
 			buffer[i] = create_log(); // вставляем созданный лог
-			printf("Заполненость - %d", check_regulation(buffer, BUFF_SIZE)); // проверяем заполненость
+			// проверяем заполненость
+			if (check_regulation(buffer, BUFF_SIZE)) {
+				rem_dupl(buffer, BUFF_SIZE); // удвляем дубликаты
+				arch2file(buffer, BUFF_SIZE); // архивируем буфер в файл
+			}
 			printf("\n");
 		}
 		else {

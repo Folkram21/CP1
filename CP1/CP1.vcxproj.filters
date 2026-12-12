@@ -30,6 +30,9 @@
     <ClCompile Include="rem_dupl.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="arch2file.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="archiver_utils.h">
