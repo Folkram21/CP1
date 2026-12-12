@@ -1,7 +1,7 @@
 #include "archiver_utils.h"
 #include <stdio.h>
 
-int input_logs(Event* buffer, int buff_size) {
+int manual_log(Event* buffer, int buff_size) {
 
 	// заполнение буфера вручную
 	for (int i = 0; i < buff_size; i++) {

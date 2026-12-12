@@ -3,7 +3,7 @@
 #include "archiver_utils.h"
 
 // создание структуры Event с введёнными значениями
-Event input_log(void) {
+Event create_log(void) {
 
 	char hour[3];
 	char minute[3];

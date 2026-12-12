@@ -11,7 +11,7 @@ int main() {
 
 	Event buffer[BUFF_SIZE]; // буфер
 
-	input_logs(buffer, BUFF_SIZE);
+	manual_log(buffer, BUFF_SIZE);
 	buffer_content(buffer, BUFF_SIZE);
 
 	return 0;
