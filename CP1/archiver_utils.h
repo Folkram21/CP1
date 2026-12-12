@@ -8,8 +8,10 @@ typedef struct Event {
 	int node; // номер узла
 	int connections; // номер соеденения
 	int load; // числовой код загрузки данных
+	int valid; // флаг валидности
 } Event;
 
 Event input_log(void);
+void buffer_content(Event* buffer, int buff_size);
 
 #endif

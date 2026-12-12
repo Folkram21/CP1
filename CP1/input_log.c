@@ -11,8 +11,14 @@ Event input_log(void) {
 	int connections;
 	int load;
 
+	int suc = 0;
+
 	printf("Формат: hour minute node connections load -> ");
 	scanf("%2s %2s %d %d %d", hour, minute, &node, &connections, &load);
+
+	// очищаем поток
+	int c;
+	while ((c = getchar()) != '\n' && c != EOF) {}
 
 	// копирование значения для структуры
 	Event log;
@@ -23,6 +29,7 @@ Event input_log(void) {
 	log.node = node;
 	log.connections = connections;
 	log.load = load;
+	log.valid = 1;
 
 	return log; // возвращение структуры
 }

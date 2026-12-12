@@ -10,20 +10,36 @@ int main() {
 	setlocale(LC_CTYPE, "RUS");
 
 	Event buffer[BUFF_SIZE]; // буфер
-	int option = 0;
 
 	// заполнение буфера вручную
 	for (int i = 0; i < BUFF_SIZE; i++) {
-		printf("Для ввода лога[%d] введите 1, для завершения введите 0 -> ", i+1);
-		scanf("%d", &option);
+		printf("Ввод лога[%d] - y/yes\n"
+			"Пропуск лога[%d] - s/skip\n"
+			"Завершение ввода - e/exit\n"
+			"Введите один из вариантов -> ", i+1, i+1);
+		
+		char line[100]; // буфер для ввода варианта
+		fgets(line, sizeof(line), stdin); // получаем строку
 
-		if (!option) {
-			printf("Завершение ввода");
+		if (line[0] == 'e') {
+			printf("Завершение ввода.\n\n");
 			break;
+		} 
+		else if (line[0] == 's') {
+			printf("Пропуск лога[%d].\n\n", i);
+			continue;
 		}
-
-		buffer[i] = input_log();
+		else if (line[0] == 'y') {
+			buffer[i] = input_log();
+			printf("\n");
+		}
+		else {
+			printf("Неизвестная команда.Повторите ввод.\n\n");
+			i--;
+		}
 	}
+
+	buffer_content(buffer, BUFF_SIZE);
 
 	return 0;
 }

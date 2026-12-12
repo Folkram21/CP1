@@ -128,6 +128,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Archiver.c" />
+    <ClCompile Include="buffer_content.c" />
     <ClCompile Include="input_log.c" />
   </ItemGroup>
   <ItemGroup>

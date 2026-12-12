@@ -21,6 +21,9 @@
     <ClCompile Include="input_log.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="buffer_content.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="archiver_utils.h">
