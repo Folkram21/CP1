@@ -21,8 +21,9 @@ void buffer_content(Event* buffer, int buff_size) {
 			continue;
 	}
 
+	printf("--------------------------------------------------\n");
 	if (valid_log == 0)
 		printf("Буфер не содержит валидных записей.\n");
 	else
-		printf("Буфер содержит %d валидных записей.\n", valid_log);
+		printf("Буфер содержит %d валидных записей из %d возможных.\n", valid_log, buff_size);
 }

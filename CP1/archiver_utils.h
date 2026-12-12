@@ -11,7 +11,8 @@ typedef struct Event {
 	int valid; // флаг валидности
 } Event;
 
-Event input_log(void);
+Event create_log(void);
 void buffer_content(Event* buffer, int buff_size);
+int input_logs(Event* buffer, int buff_size);
 
 #endif

@@ -18,10 +18,13 @@
     <ClCompile Include="Archiver.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="input_log.c">
+    <ClCompile Include="create_log.c">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="buffer_content.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="input_logs.c">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
