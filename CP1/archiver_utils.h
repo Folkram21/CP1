@@ -13,6 +13,6 @@ typedef struct Event {
 
 Event create_log(void);
 void buffer_content(Event* buffer, int buff_size);
-int manual_log(Event* buffer, int buff_size);
+int check_regulation(Event* buffer, int buff_size);
 
 #endif

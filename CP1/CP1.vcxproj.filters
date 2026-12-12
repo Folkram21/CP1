@@ -24,7 +24,7 @@
     <ClCompile Include="buffer_content.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="manual_log.c">
+    <ClCompile Include="check_regulation.c">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
