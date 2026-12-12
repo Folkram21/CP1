@@ -7,6 +7,7 @@
 // архивация в файл
 int arch2file(Event* buffer, int buff_size) {
 
+	int save = 0;
 	FILE* file;
 	time_t now = time(NULL);
 	struct tm* lt = localtime(&now);
@@ -25,8 +26,13 @@ int arch2file(Event* buffer, int buff_size) {
 			fprintf(file, "%2s:%2s %d %d %d\n",
 				buffer[i].h, buffer[i].m, buffer[i].node,
 				buffer[i].connections, buffer[i].load);
+			save++;
 		}
 	}
+
+	printf("\nАрхивация прошла успешно.\n"
+		"Файл - %s.\n"
+		"Всего сохранено %d записей\n", filename, save);
 
 	fclose(file);
 
