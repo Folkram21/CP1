@@ -3,7 +3,7 @@
 #include <locale.h>
 #include "archiver_utils.h"
 
-#define BUFF_SIZE 100
+#define BUFF_SIZE 15
 
 int main() {
 

@@ -2,13 +2,23 @@
 #include "archiver_utils.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include <time.h>
 
 // архивация в файл
 int arch2file(Event* buffer, int buff_size) {
 
 	FILE* file;
+	time_t now = time(NULL);
+	struct tm* lt = localtime(&now);
 
-	file = fopen("X:/arch.txt", "w"); // путь для файла
+	// извлекаем дату в строку
+	char datestr[32];
+	strftime(datestr, sizeof(datestr), "%Y-%m-%d_%H-%M-%S", lt);
+	// собираем путь и дату в названии файла
+	char filename[64];
+	snprintf(filename, sizeof(filename), "X:/log_%s.txt", datestr);
+
+	file = fopen(filename, "w"); // путь для файла
 
 	for (int i = 0; i < buff_size; i++) {
 		if (buffer[i].valid == 1) {
