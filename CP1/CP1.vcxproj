@@ -129,6 +129,9 @@
   <ItemGroup>
     <ClCompile Include="Archiver.c" />
   </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="archiver_utils.h" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
