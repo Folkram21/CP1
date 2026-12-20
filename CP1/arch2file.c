@@ -9,6 +9,7 @@ int arch2file(Event* buffer, int buff_size) {
 
 	int save = 0;
 	FILE* file;
+	// работа со временем
 	time_t now = time(NULL);
 	struct tm* lt = localtime(&now);
 
@@ -21,6 +22,13 @@ int arch2file(Event* buffer, int buff_size) {
 
 	file = fopen(filename, "w"); // путь для файла
 
+	// проверка успешной работы с файлом
+	if (file == NULL) {
+		printf("Ошибка при создании файла.");
+		return 1; // код ошибки
+	}
+
+	// запись структур в файл архивации
 	for (int i = 0; i < buff_size; i++) {
 		if (buffer[i].valid == 1) {
 			fprintf(file, "%2s:%2s %d %d %d\n",
@@ -30,10 +38,12 @@ int arch2file(Event* buffer, int buff_size) {
 		}
 	}
 
+	// вывод информации
 	printf("\nАрхивация прошла успешно.\n"
 		"Файл - %s.\n"
 		"Всего сохранено %d записей\n", filename, save);
 
-	fclose(file);
+	fclose(file); // закрытие файла
 
+	return 0;
 }
