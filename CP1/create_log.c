@@ -1,5 +1,6 @@
 ﻿#define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
+#include <ctype.h>
 #include "archiver_utils.h"
 
 // создание структуры Event с введёнными значениями
@@ -12,13 +13,41 @@ Event create_log(void) {
 	int load;
 
 	int suc = 0;
+	int hour_check = 0;
+	int minute_check = 0;
 
-	printf("Формат: hour minute node connections load -> ");
-	scanf("%2s %2s %d %d %d", hour, minute, &node, &connections, &load);
+	// цикл для проверки ввода
+	do {
+		printf("Формат: hour minute node connections load -> ");
+		if (scanf("%2s %2s %d %d %d", hour, minute, &node, &connections, &load) != 5) {
+			printf("\nКоличество данных не соответствует формату. Повторите попытку.\n");
+			continue;
+		}
 
-	// очищаем поток
-	int c;
-	while ((c = getchar()) != '\n' && c != EOF) {}
+		// очищаем поток
+		int c;
+		while ((c = getchar()) != '\n' && c != EOF) {}
+
+		// проверка на символы во времени
+		if (!isdigit(hour[0]) || !isdigit(hour[1]) || !isdigit(minute[0]) || !isdigit(minute[1])) {
+			printf("\nОшибка в указании времени! Вы указали символ.\n");
+			continue;
+		}
+
+		// вычитаем '0' для того,чтобы найти числовое значение
+		hour_check = (hour[0] - '0') * 10 + (hour[1] - '0'); // проверка часов (первый символ - десятки)
+		minute_check = (minute[0] - '0') * 10 + (minute[1] - '0'); // проверка минут (первый символ - десятки)
+
+		// проверка, чтобы часы и минуты не выходили за диапазон
+		if (hour_check > 23 || minute_check > 59) {
+			printf("\nОшибка в указании времени! Укажите числа от 00 до 23 для часов и от 00 до 59 для минут.\n");
+			continue;
+		}
+
+		printf("Ваша запись [%2s:%2s %d %d %d] сохранена.\n", hour, minute, node, connections, load);
+		suc = 1;
+
+	} while (suc == 0);
 
 	// копирование значения для структуры
 	Event log;
