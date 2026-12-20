@@ -1,34 +1,34 @@
-#define _CRT_SECURE_NO_WARNINGS
+п»ї#define _CRT_SECURE_NO_WARNINGS
 #include "archiver_utils.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
 
-// архивация в файл
+// Р°СЂС…РёРІР°С†РёСЏ РІ С„Р°Р№Р»
 int arch2file(Event* buffer, int buff_size) {
 
 	int save = 0;
 	FILE* file;
-	// работа со временем
+	// СЂР°Р±РѕС‚Р° СЃРѕ РІСЂРµРјРµРЅРµРј
 	time_t now = time(NULL);
 	struct tm* lt = localtime(&now);
 
-	// извлекаем дату в строку
+	// РёР·РІР»РµРєР°РµРј РґР°С‚Сѓ РІ СЃС‚СЂРѕРєСѓ
 	char datestr[32];
 	strftime(datestr, sizeof(datestr), "%Y-%m-%d_%H-%M-%S", lt);
-	// собираем путь и дату в названии файла
+	// СЃРѕР±РёСЂР°РµРј РїСѓС‚СЊ Рё РґР°С‚Сѓ РІ РЅР°Р·РІР°РЅРёРё С„Р°Р№Р»Р°
 	char filename[64];
 	snprintf(filename, sizeof(filename), "X:/log_%s.txt", datestr);
 
-	file = fopen(filename, "w"); // путь для файла
+	file = fopen(filename, "w"); // РїСѓС‚СЊ РґР»СЏ С„Р°Р№Р»Р°
 
-	// проверка успешной работы с файлом
+	// РїСЂРѕРІРµСЂРєР° СѓСЃРїРµС€РЅРѕР№ СЂР°Р±РѕС‚С‹ СЃ С„Р°Р№Р»РѕРј
 	if (file == NULL) {
-		printf("Ошибка при создании файла.");
-		return 1; // код ошибки
+		printf("РћС€РёР±РєР° РїСЂРё СЃРѕР·РґР°РЅРёРё С„Р°Р№Р»Р°.");
+		return 1; // РєРѕРґ РѕС€РёР±РєРё
 	}
 
-	// запись структур в файл архивации
+	// Р·Р°РїРёСЃСЊ СЃС‚СЂСѓРєС‚СѓСЂ РІ С„Р°Р№Р» Р°СЂС…РёРІР°С†РёРё
 	for (int i = 0; i < buff_size; i++) {
 		if (buffer[i].valid == 1) {
 			fprintf(file, "%2s:%2s %d %d %d\n",
@@ -38,12 +38,12 @@ int arch2file(Event* buffer, int buff_size) {
 		}
 	}
 
-	// вывод информации
-	printf("\nАрхивация прошла успешно.\n"
-		"Файл - %s.\n"
-		"Всего сохранено %d записей\n", filename, save);
+	// РІС‹РІРѕРґ РёРЅС„РѕСЂРјР°С†РёРё
+	printf("\nРђСЂС…РёРІР°С†РёСЏ РїСЂРѕС€Р»Р° СѓСЃРїРµС€РЅРѕ.\n"
+		"Р¤Р°Р№Р» - %s.\n"
+		"Р’СЃРµРіРѕ СЃРѕС…СЂР°РЅРµРЅРѕ %d Р·Р°РїРёСЃРµР№\n", filename, save);
 
-	fclose(file); // закрытие файла
+	fclose(file); // Р·Р°РєСЂС‹С‚РёРµ С„Р°Р№Р»Р°
 
 	return 0;
 }

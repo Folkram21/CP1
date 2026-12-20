@@ -1,24 +1,24 @@
-#include "archiver_utils.h"
+п»ї#include "archiver_utils.h"
 #include <stdio.h>
 #include <stdlib.h>
 
-// создание лога со случайными данными
+// СЃРѕР·РґР°РЅРёРµ Р»РѕРіР° СЃРѕ СЃР»СѓС‡Р°Р№РЅС‹РјРё РґР°РЅРЅС‹РјРё
 Event rand_log(void) {
 
-	// поля структуры
+	// РїРѕР»СЏ СЃС‚СЂСѓРєС‚СѓСЂС‹
 	char hour[3];
 	char minute[3];
 	int node;
 	int conn;
 	int load;
 
-	int r_hour = rand() % 24; // случайное число от 0 до 23 (часы)
-	int r_minute = rand() % 60; // случайное число от 0 до 59 (минуты)
-	int r_node = rand() % 100; // случайное число от 0 до 99 (прочее)
-	int r_conn = rand() % 100000; // случайное число от 0 до 99 999 (прочее)
-	int r_load = rand() % 1000; // случайное число от 0 до 999 (прочее)
+	int r_hour = rand() % 24; // СЃР»СѓС‡Р°Р№РЅРѕРµ С‡РёСЃР»Рѕ РѕС‚ 0 РґРѕ 23 (С‡Р°СЃС‹)
+	int r_minute = rand() % 60; // СЃР»СѓС‡Р°Р№РЅРѕРµ С‡РёСЃР»Рѕ РѕС‚ 0 РґРѕ 59 (РјРёРЅСѓС‚С‹)
+	int r_node = rand() % 100; // СЃР»СѓС‡Р°Р№РЅРѕРµ С‡РёСЃР»Рѕ РѕС‚ 0 РґРѕ 99 (РїСЂРѕС‡РµРµ)
+	int r_conn = rand() % 100000; // СЃР»СѓС‡Р°Р№РЅРѕРµ С‡РёСЃР»Рѕ РѕС‚ 0 РґРѕ 99 999 (РїСЂРѕС‡РµРµ)
+	int r_load = rand() % 1000; // СЃР»СѓС‡Р°Р№РЅРѕРµ С‡РёСЃР»Рѕ РѕС‚ 0 РґРѕ 999 (РїСЂРѕС‡РµРµ)
 
-	// заполнение полей
+	// Р·Р°РїРѕР»РЅРµРЅРёРµ РїРѕР»РµР№
 	hour[0] = (char)((r_hour / 10) + '0');
 	hour[1] = (char)((r_hour % 10) + '0');
 	hour[2] = '\0';
@@ -29,12 +29,12 @@ Event rand_log(void) {
 	conn = r_conn;
 	load = r_load;
 
-	// вывод записи
-	printf("Запись [%2s:%2s %d %d %d] сохранена.\n", hour, minute, node, conn, load);
+	// РІС‹РІРѕРґ Р·Р°РїРёСЃРё
+	printf("Р—Р°РїРёСЃСЊ [%2s:%2s %d %d %d] СЃРѕС…СЂР°РЅРµРЅР°.\n", hour, minute, node, conn, load);
 
-	// копирование в поля структуры
+	// РєРѕРїРёСЂРѕРІР°РЅРёРµ РІ РїРѕР»СЏ СЃС‚СЂСѓРєС‚СѓСЂС‹
 	Event rand_log;
-	strncpy(rand_log.h, hour, sizeof(rand_log.h) - 1); // копирование строки
+	strncpy(rand_log.h, hour, sizeof(rand_log.h) - 1); // РєРѕРїРёСЂРѕРІР°РЅРёРµ СЃС‚СЂРѕРєРё
 	rand_log.h[sizeof(rand_log.h) - 1] = '\0';
 	strncpy(rand_log.m, minute, sizeof(rand_log.m) - 1);
 	rand_log.m[sizeof(rand_log.m) - 1] = '\0';
