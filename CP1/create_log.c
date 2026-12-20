@@ -6,6 +6,7 @@
 // создание структуры Event с введёнными значениями
 Event create_log(void) {
 
+	// поля структуры
 	char hour[3];
 	char minute[3];
 	int node;
@@ -16,17 +17,18 @@ Event create_log(void) {
 	int hour_check = 0;
 	int minute_check = 0;
 
-	// цикл для проверки ввода
+	// цикл для ввода и его проверки
 	do {
+		int c; // переменная для очистки потока
+
 		printf("Формат: hour minute node connections load -> ");
-		if (scanf("%2s %2s %d %d %d", hour, minute, &node, &connections, &load) != 5) {
-			printf("\nКоличество данных не соответствует формату. Повторите попытку.\n");
+		if(scanf("%2s %2s %d %d %d", hour, minute, &node, &connections, &load) != 5) {
+			printf("\nОшибка в типе данных (при вводе символа вместо числового кода для узла, подключения или загрузки). Повторите попытку.\n");
+			while ((c = getchar()) != '\n' && c != EOF) {} // очищаем поток
 			continue;
 		}
 
-		// очищаем поток
-		int c;
-		while ((c = getchar()) != '\n' && c != EOF) {}
+		while ((c = getchar()) != '\n' && c != EOF) {} // очищаем поток
 
 		// проверка на символы во времени
 		if (!isdigit(hour[0]) || !isdigit(hour[1]) || !isdigit(minute[0]) || !isdigit(minute[1])) {
@@ -44,6 +46,7 @@ Event create_log(void) {
 			continue;
 		}
 
+		// вывод в записи в случае успешного ввода
 		printf("Ваша запись [%2s:%2s %d %d %d] сохранена.\n", hour, minute, node, connections, load);
 		suc = 1;
 
@@ -60,5 +63,5 @@ Event create_log(void) {
 	log.load = load;
 	log.valid = 1;
 
-	return log; // возвращение структуры
+	return log; // возвращаем структуру
 }
