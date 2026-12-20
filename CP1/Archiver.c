@@ -5,19 +5,27 @@
 #include <time.h>
 #include "archiver_utils.h"
 
-#define BUFF_SIZE 2 // размер буффера
+#define BUFF_SIZE 10000 // размер буффера
 
 int main(void) {
 
 	setlocale(LC_CTYPE, "RUS");
 
-	Event buffer[BUFF_SIZE]; // буфер
+	// берём память для буфера из "кучи"
+	Event* buffer = malloc(sizeof(Event) * BUFF_SIZE);
+
+	// проверка успешного выделения памяти
+	if (buffer == NULL) {
+		printf("Ошибка памяти.\n");
+		return 1;
+	}
+
 	srand(time(NULL)); // устанавливаем зерно
 
 	char line[100]; // буфер для ввода варианта
 
 	do {
-		printf("Заполнить буффер автоматически? (y/n) -> ");
+		printf("Заполнить буфер автоматически? (y/n) -> ");
 		fgets(line, sizeof(line), stdin); // получаем строку
 
 		if (line[0] == 'y') {
@@ -85,7 +93,10 @@ int main(void) {
 
 	} while (line[0] != 'y' && line[0] != 'n');
 
-	buffer_content(buffer, BUFF_SIZE);
+	// отображение содержимого буфера
+	// buffer_content(buffer, BUFF_SIZE);
 
+	free(buffer); // освобождение памяти
+	buffer = NULL; // для предотвращения ошибок
 	return 0;
 }
