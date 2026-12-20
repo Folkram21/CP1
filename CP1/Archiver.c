@@ -5,7 +5,7 @@
 #include <time.h>
 #include "archiver_utils.h"
 
-#define BUFF_SIZE 10000 // размер буффера
+#define BUFF_SIZE 2 // размер буффера
 
 int main(void) {
 
@@ -20,6 +20,8 @@ int main(void) {
 		return 1;
 	}
 
+	int b_size = BUFF_SIZE;
+	int reg = 0;
 	srand(time(NULL)); // устанавливаем зерно
 
 	char line[100]; // буфер для ввода варианта
@@ -29,14 +31,16 @@ int main(void) {
 		fgets(line, sizeof(line), stdin); // получаем строку
 
 		if (line[0] == 'y') {
-			for (int i = 0; i < BUFF_SIZE; i++) {
+			for (int i = 0; i < b_size; i++) {
 
 				printf("[%d]: ", i + 1);
 				buffer[i] = rand_log(); // вставляем случайный лог
 
-				if (check_regulation(buffer, BUFF_SIZE)) {
-					rem_dupl(buffer, BUFF_SIZE); // удаляем дубликаты
-					arch2file(buffer, BUFF_SIZE); // архивируем буфер в файл
+				reg = check_regulation(b_size, i);
+
+				if (reg != 0) {
+					rem_dupl(buffer, &reg); // удаляем дубликаты
+					arch2file(buffer, reg); // архивируем буфер в файл
 					break;
 				}
 			}
@@ -45,7 +49,7 @@ int main(void) {
 		// заполнение буфера вручную
 		else if (line[0] == 'n') {
 
-			for (int i = 0; i < BUFF_SIZE; i++) {
+			for (int i = 0; i < b_size; i++) {
 				printf("Ввод лога[%d] - y/yes\n"
 					"Случайный лог[%d] - r/random\n"
 					"Пропуск лога[%d] - s/skip\n"
@@ -77,9 +81,11 @@ int main(void) {
 					i--;
 				}
 
-				if (check_regulation(buffer, BUFF_SIZE)) {
-					rem_dupl(buffer, BUFF_SIZE); // удаляем дубликаты
-					arch2file(buffer, BUFF_SIZE); // архивируем буфер в файл
+				reg = check_regulation(b_size, i);
+
+				if (reg != 0) {
+					rem_dupl(buffer, &reg); // удаляем дубликаты
+					arch2file(buffer, reg); // архивируем буфер в файл
 					break;
 				}
 				printf("\n");
@@ -94,7 +100,7 @@ int main(void) {
 	} while (line[0] != 'y' && line[0] != 'n');
 
 	// отображение содержимого буфера
-	// buffer_content(buffer, BUFF_SIZE);
+	// buffer_content(buffer, b_size);
 
 	free(buffer); // освобождение памяти
 	buffer = NULL; // для предотвращения ошибок

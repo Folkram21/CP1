@@ -41,7 +41,6 @@ Event rand_log(void) {
 	rand_log.node = node;
 	rand_log.connections = conn;
 	rand_log.load = load;
-	rand_log.valid = 1;
 
 	return rand_log;
 }

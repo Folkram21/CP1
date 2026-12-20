@@ -61,7 +61,6 @@ Event create_log(void) {
 	log.node = node;
 	log.connections = connections;
 	log.load = load;
-	log.valid = 1;
 
 	return log; // возвращаем структуру
 }
