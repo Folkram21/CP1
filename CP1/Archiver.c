@@ -3,9 +3,11 @@
 #include <locale.h>
 #include <stdlib.h>
 #include <time.h>
+#include <math.h>
 #include "archiver_utils.h"
 
-#define BUFF_SIZE 2 // размер буффера
+#define BUFF_SIZE 100 // размер буффера
+#define REGULATION 96.0 // процент заполнения буфера
 
 int main(void) {
 
@@ -21,7 +23,8 @@ int main(void) {
 	}
 
 	int b_size = BUFF_SIZE;
-	int reg = 0;
+	// поиск % от буфера по регламенту
+	int reg = (int)round((double)b_size / 100.0 * REGULATION) - 1;
 	srand(time(NULL)); // устанавливаем зерно
 
 	char line[100]; // буфер для ввода варианта
@@ -30,15 +33,15 @@ int main(void) {
 		printf("Заполнить буфер автоматически? (y/n) -> ");
 		fgets(line, sizeof(line), stdin); // получаем строку
 
+		// заполнение буфера случайными значениями
 		if (line[0] == 'y') {
 			for (int i = 0; i < b_size; i++) {
 
 				printf("[%d]: ", i + 1);
 				buffer[i] = rand_log(); // вставляем случайный лог
 
-				reg = check_regulation(b_size, i);
-
-				if (reg != 0) {
+				// проверка регламента
+				if (i >= reg) {
 					rem_dupl(buffer, &reg); // удаляем дубликаты
 					arch2file(buffer, reg); // архивируем буфер в файл
 					break;
@@ -81,9 +84,8 @@ int main(void) {
 					i--;
 				}
 
-				reg = check_regulation(b_size, i);
-
-				if (reg != 0) {
+				// проверка регламента
+				if (i >= reg) {
 					rem_dupl(buffer, &reg); // удаляем дубликаты
 					arch2file(buffer, reg); // архивируем буфер в файл
 					break;
@@ -99,10 +101,8 @@ int main(void) {
 
 	} while (line[0] != 'y' && line[0] != 'n');
 
-	// отображение содержимого буфера
-	// buffer_content(buffer, b_size);
-
 	free(buffer); // освобождение памяти
 	buffer = NULL; // для предотвращения ошибок
+
 	return 0;
 }

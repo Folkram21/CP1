@@ -14,9 +14,7 @@ typedef struct Event {
 
 Event create_log(void); // ручное создание записи (лога)
 Event rand_log(void); // автоматическое создание записи (лога)
-void buffer_content(Event* buffer, int buff_size); // вывод содержимого буффера
-int check_regulation(int buff_size, int curr_size); // проверка регламента архивации
-int rem_dupl(Event* buffer, int* buff_size); // работа с дубликатами
+int rem_dupl(Event* buffer, int* buff_size); // удаление дубликатов
 int arch2file(Event* buffer, int buff_size); // архивация в файл
 
 #endif

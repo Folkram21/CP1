@@ -21,16 +21,13 @@
     <ClCompile Include="create_log.c">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="buffer_content.c">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="check_regulation.c">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="rem_dupl.c">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="arch2file.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="rand_log.c">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

@@ -29,7 +29,7 @@ int arch2file(Event* buffer, int buff_size) {
 	}
 
 	// запись структур в файл архивации
-	for (int i = 0; i < buff_size; i++) {
+	for (int i = 0; i <= buff_size; i++) {
 		fprintf(file, "%2s:%2s %d %d %d\n",
 			buffer[i].h, buffer[i].m, buffer[i].node,
 			buffer[i].connections, buffer[i].load);
