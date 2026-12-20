@@ -4,7 +4,7 @@
 // удаление дупликатов
 int rem_dupl(Event* buffer, int buff_size) {
 
-	int remove = 0;
+	int remove = 0; // счётчик 
 
 	for (int i = 1; i < buff_size; i++) {
 		if (buffer[i].node == buffer[i - 1].node &&
@@ -15,8 +15,8 @@ int rem_dupl(Event* buffer, int buff_size) {
 		}
 	}
 
+	// вывод информации
 	printf("\nУдалено %d дубликатов.\n", remove);
 
 	return 0;
-
 }

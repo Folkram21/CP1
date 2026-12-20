@@ -1,6 +1,8 @@
 ﻿#ifndef ARCHIVER_UTILS_H
 #define ARCHIVER_UTILS_H
 
+// заголовочный файл для работы архиватора
+
 // структура Event для записей
 typedef struct Event {
 	char h[3]; // часы (3-й символ для /0)
@@ -11,10 +13,10 @@ typedef struct Event {
 	int valid; // флаг валидности
 } Event;
 
-Event create_log(void);
-void buffer_content(Event* buffer, int buff_size);
-int check_regulation(Event* buffer, int buff_size);
-int rem_dupl(Event* buffer, int buff_size);
-int arch2file(Event* buffer, int buff_size);
+Event create_log(void); // ручное создание записи (лога)
+void buffer_content(Event* buffer, int buff_size); // вывод содержимого буффера
+int check_regulation(Event* buffer, int buff_size); // проверка регламента архивации
+int rem_dupl(Event* buffer, int buff_size); // работа с дубликатами
+int arch2file(Event* buffer, int buff_size); // архивация в файл
 
 #endif
