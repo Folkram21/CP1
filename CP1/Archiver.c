@@ -5,54 +5,85 @@
 #include <time.h>
 #include "archiver_utils.h"
 
-#define BUFF_SIZE 100 // размер массива
+#define BUFF_SIZE 2 // размер буффера
 
-int main() {
+int main(void) {
 
 	setlocale(LC_CTYPE, "RUS");
 
 	Event buffer[BUFF_SIZE]; // буфер
 	srand(time(NULL)); // устанавливаем зерно
 
-	// заполнение буфера вручную
-	for (int i = 0; i < BUFF_SIZE; i++) {
-		printf("Ввод лога[%d] - y/yes\n"
-			"Случайный лог[%d] - r/random\n"
-			"Пропуск лога[%d] - s/skip\n"
-			"Завершение ввода - e/exit\n"
-			"Введите один из вариантов -> ", i + 1, i + 1, i + 1);
+	char line[100]; // буфер для ввода варианта
 
-		char line[100]; // буфер для ввода варианта
+	do {
+		printf("Заполнить буффер автоматически? (y/n) -> ");
 		fgets(line, sizeof(line), stdin); // получаем строку
 
-		if (line[0] == 'e') {
-			printf("Завершение ввода.\n\n");
-			break;
+		if (line[0] == 'y') {
+			for (int i = 0; i < BUFF_SIZE; i++) {
+
+				printf("[%d]: ", i + 1);
+				buffer[i] = rand_log(); // вставляем случайный лог
+
+				if (check_regulation(buffer, BUFF_SIZE)) {
+					rem_dupl(buffer, BUFF_SIZE); // удаляем дубликаты
+					arch2file(buffer, BUFF_SIZE); // архивируем буфер в файл
+					break;
+				}
+			}
 		}
 
-		else if (line[0] == 's') {
-			printf("Пропуск лога[%d].\n\n", i);
-			continue;
-		}
+		// заполнение буфера вручную
+		else if (line[0] == 'n') {
 
-		else if (line[0] == 'y') 
-			buffer[i] = create_log(); // вставляем созданный лог
+			for (int i = 0; i < BUFF_SIZE; i++) {
+				printf("Ввод лога[%d] - y/yes\n"
+					"Случайный лог[%d] - r/random\n"
+					"Пропуск лога[%d] - s/skip\n"
+					"Завершение ввода - e/exit\n"
+					"Введите один из вариантов -> ", i + 1, i + 1, i + 1);
 
-		else if (line[0] == 'r') {
-			buffer[i] = rand_log(); // вставляем случайный лог
+				char line[100]; // буфер для ввода варианта
+				fgets(line, sizeof(line), stdin); // получаем строку
+
+				if (line[0] == 'e') {
+					printf("Завершение ввода.\n\n");
+					break;
+				}
+
+				else if (line[0] == 's') {
+					printf("Пропуск лога[%d].\n\n", i);
+					continue;
+				}
+
+				else if (line[0] == 'y')
+					buffer[i] = create_log(); // вставляем созданный лог
+
+				else if (line[0] == 'r') {
+					buffer[i] = rand_log(); // вставляем случайный лог
+				}
+
+				else {
+					printf("Неизвестная команда.Повторите ввод.\n\n");
+					i--;
+				}
+
+				if (check_regulation(buffer, BUFF_SIZE)) {
+					rem_dupl(buffer, BUFF_SIZE); // удаляем дубликаты
+					arch2file(buffer, BUFF_SIZE); // архивируем буфер в файл
+					break;
+				}
+				printf("\n");
+			}
 		}
 
 		else {
 			printf("Неизвестная команда.Повторите ввод.\n\n");
-			i--;
+			continue;
 		}
 
-		if (check_regulation(buffer, BUFF_SIZE)) {
-			rem_dupl(buffer, BUFF_SIZE); // удвляем дубликаты
-			arch2file(buffer, BUFF_SIZE); // архивируем буфер в файл
-		}
-		printf("\n");
-	}
+	} while (line[0] != 'y' && line[0] != 'n');
 
 	buffer_content(buffer, BUFF_SIZE);
 
