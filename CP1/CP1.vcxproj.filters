@@ -30,6 +30,9 @@
     <ClCompile Include="rand_log.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="check_reg.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="archiver_utils.h">

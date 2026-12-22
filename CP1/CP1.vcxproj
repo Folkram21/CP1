@@ -129,6 +129,7 @@
   <ItemGroup>
     <ClCompile Include="arch2file.c" />
     <ClCompile Include="Archiver.c" />
+    <ClCompile Include="check_reg.c" />
     <ClCompile Include="create_log.c" />
     <ClCompile Include="rand_log.c" />
     <ClCompile Include="rem_dupl.c" />

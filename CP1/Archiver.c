@@ -13,6 +13,9 @@ int main(void) {
 
 	setlocale(LC_CTYPE, "RUS");
 
+	// пустая запись для пропуска
+	Event blank_log = {"00", "00", 0, 0, 0};
+
 	// берём память для буфера из "кучи"
 	Event* buffer = malloc(sizeof(Event) * BUFF_SIZE);
 
@@ -25,6 +28,7 @@ int main(void) {
 	int b_size = BUFF_SIZE;
 	// поиск % от буфера по регламенту
 	int reg = (int)round((double)b_size / 100.0 * REGULATION) - 1;
+	int is_reg = 0; // проверка регламента 
 	srand(time(NULL)); // устанавливаем зерно
 
 	char line[100]; // буфер для ввода варианта
@@ -41,11 +45,9 @@ int main(void) {
 				buffer[i] = rand_log(); // вставляем случайный лог
 
 				// проверка регламента
-				if (i >= reg) {
-					rem_dupl(buffer, &reg); // удаляем дубликаты
-					arch2file(buffer, reg); // архивируем буфер в файл
+				is_reg = check_reg(buffer, &reg, i);
+				if (is_reg == 0)
 					break;
-				}
 			}
 		}
 
@@ -53,6 +55,12 @@ int main(void) {
 		else if (line[0] == 'n') {
 
 			for (int i = 0; i < b_size; i++) {
+
+				// проверка регламента
+				is_reg = check_reg(buffer, &reg, i);
+				if (is_reg == 0)
+					break;
+
 				printf("Ввод лога[%d] - y/yes\n"
 					"Случайный лог[%d] - r/random\n"
 					"Пропуск лога[%d] - s/skip\n"
@@ -68,7 +76,14 @@ int main(void) {
 				}
 
 				else if (line[0] == 's') {
-					printf("Пропуск лога[%d].\n\n", i);
+					buffer[i] = blank_log; // записываем пустой
+					printf("Пропуск лога[%d].\n\n", i+1);
+
+					// дополнительная проверка регламента
+					is_reg = check_reg(buffer, &reg, i);
+					if (is_reg == 0)
+						break;
+
 					continue;
 				}
 
@@ -84,12 +99,6 @@ int main(void) {
 					i--;
 				}
 
-				// проверка регламента
-				if (i >= reg) {
-					rem_dupl(buffer, &reg); // удаляем дубликаты
-					arch2file(buffer, reg); // архивируем буфер в файл
-					break;
-				}
 				printf("\n");
 			}
 		}

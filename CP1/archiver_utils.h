@@ -16,5 +16,6 @@ Event create_log(void); // ручное создание записи (лога)
 Event rand_log(void); // автоматическое создание записи (лога)
 int rem_dupl(Event* buffer, int* buff_size); // удаление дубликатов
 int arch2file(Event* buffer, int buff_size); // архивация в файл
+int check_reg(Event* buffer, int* regulation, const int current); // проверка регламента
 
 #endif
