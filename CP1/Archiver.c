@@ -4,9 +4,9 @@
 #include <stdlib.h>
 #include <time.h>
 #include <math.h>
+#include <ctype.h>
 #include "archiver_utils.h"
 
-#define BUFF_SIZE 100 // размер буффера
 #define REGULATION 96.0 // процент заполнения буфера
 
 int main(void) {
@@ -16,22 +16,33 @@ int main(void) {
 	// пустая запись для пропуска
 	Event blank_log = {"00", "00", 0, 0, 0};
 
-	// берём память для буфера из "кучи"
-	Event* buffer = malloc(sizeof(Event) * BUFF_SIZE);
-
-	// проверка успешного выделения памяти
-	if (buffer == NULL) {
-		printf("Ошибка памяти.\n");
-		return 1;
-	}
-
-	int b_size = BUFF_SIZE;
+	int b_size = 0;
 	// поиск % от буфера по регламенту
 	int reg = (int)round((double)b_size / 100.0 * REGULATION) - 1;
 	int is_reg = 0; // проверка регламента 
 	srand(time(NULL)); // устанавливаем зерно
 
 	char line[100]; // буфер для ввода варианта
+
+	// ввод размера буфера
+	printf("Введите размер буфера -> ");
+	// проверка ввода
+	if (scanf("%d", &b_size) != 1 || b_size <= 0 || b_size > 1000000) {
+		printf("Ошибка в указании размера. Завершение работы...");
+		return 1; // ошибка
+	}
+
+	int c;
+	while ((c = getchar()) != '\n' && c != EOF) {} // очищаем поток
+
+	// берём память для буфера из "кучи"
+	Event* buffer = malloc(sizeof(Event) * b_size);
+
+	// проверка успешного выделения памяти
+	if (buffer == NULL) {
+		printf("Ошибка памяти.\n");
+		return 1;
+	}
 
 	do {
 		printf("Заполнить буфер автоматически? (y/n) -> ");
