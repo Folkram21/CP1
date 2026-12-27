@@ -24,6 +24,8 @@ int main(void) {
 	// проверка ввода
 	if (scanf("%d", &b_size) != 1 || b_size <= 0 || b_size > 1000000) {
 		printf("Ошибка в указании размера. Завершение работы...");
+		printf("\nНажмите любую клавишу для завершения работы.");
+		getchar();
 		return 1; // ошибка
 	}
 
@@ -39,6 +41,8 @@ int main(void) {
 	// проверка успешного выделения памяти
 	if (buffer == NULL) {
 		printf("Ошибка памяти.\n");
+		printf("\nНажмите любую клавишу для завершения работы.");
+		getchar();
 		return 1;
 	}
 
@@ -69,7 +73,7 @@ int main(void) {
 				if (check_reg(buffer, &reg, i) == 0)
 					break;
 
-				printf("Ввод лога[%d] - y/yes\n"
+				printf("\nВвод лога[%d] - y/yes\n"
 					"Случайный лог[%d] - r/random\n"
 					"Пропуск лога[%d] - s/skip\n"
 					"Завершение ввода - e/exit\n"
@@ -78,40 +82,40 @@ int main(void) {
 				char line[100]; // буфер для ввода варианта
 				fgets(line, sizeof(line), stdin); // получаем строку
 
+				// выход
 				if (line[0] == 'e') {
-					printf("Завершение ввода.\n\n");
+					printf("Завершение ввода.\n");
 					break;
 				}
 
+				// пропуск записи
 				else if (line[0] == 's') {
 					buffer[i] = blank_log; // записываем пустой
-					printf("Пропуск лога[%d].\n\n", i+1);
+					printf("Пропуск лога[%d].\n", i+1);
 
 					// дополнительная проверка регламента
 					if (check_reg(buffer, &reg, i) == 0)
 						break;
-
-					continue;
 				}
 
+				// ручная запись
 				else if (line[0] == 'y')
-					buffer[i] = create_log(); // вставляем созданный лог
+					buffer[i] = create_log();
 
+				// случайная запись
 				else if (line[0] == 'r') {
-					buffer[i] = rand_log(); // вставляем случайный лог
+					buffer[i] = rand_log();
 				}
 
 				else {
-					printf("Неизвестная команда. Повторите ввод.\n\n");
-					i--;
+					printf("Неизвестная команда. Повторите ввод.\n");
+					i--; // остаёмся на той же итерации
 				}
-
-				printf("\n");
 			}
 		}
 
 		else {
-			printf("Неизвестная команда. Повторите ввод.\n\n");
+			printf("Неизвестная команда. Повторите ввод.\n");
 			continue;
 		}
 
@@ -119,6 +123,9 @@ int main(void) {
 
 	free(buffer); // освобождение памяти
 	buffer = NULL; // для предотвращения ошибок
+
+	printf("\nНажмите любую клавишу для завершения работы.");
+	getchar();
 
 	return 0;
 }

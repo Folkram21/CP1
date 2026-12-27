@@ -22,6 +22,8 @@ int arch2file(Event* buffer, int buff_size) {
 
 	file = fopen(filename, "w"); // путь для файла
 
+	printf("\nСоздаём файл архивации...\n");
+
 	// проверка успешной работы с файлом
 	if (file == NULL) {
 		printf("Ошибка при создании файла.");
@@ -43,7 +45,7 @@ int arch2file(Event* buffer, int buff_size) {
 	}
 
 	// вывод информации
-	printf("\nАрхивация прошла успешно.\n"
+	printf("Архивация прошла успешно.\n"
 		"Файл - %s.\n"
 		"Всего сохранено %d записей\n", filename, save);
 

@@ -7,6 +7,8 @@ int rem_dupl(Event* buffer, int* buff_size) {
 	int remove = 0; // счётчик 
 	int size = *buff_size;
 
+	printf("Начинаем процесс удаления дубликатов...");
+
 	// сравниваем каждый элемент с другими
 	for (int i = 0; i < size; i++) {
 
