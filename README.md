@@ -21,6 +21,11 @@
 
 <br>
 
+<h2>Внешний вид программы</h2>
+<img width="724" height="477" alt="gui" src="https://github.com/user-attachments/assets/3bb9f87a-b2ff-4366-a01e-448494ecb781" />
+
+<br>
+
 <h2>Структура проекта</h2>
 <p>CP1/</p>
 <p>├── main.c</p>             
@@ -88,17 +93,17 @@
 
 <h2>Блок схемы функций</h2>
 <h3>Event create_log(void)</h3>
-<img width="450" height="908" alt="create_log" src="https://github.com/user-attachments/assets/3f2c13e4-83dd-47bd-9d74-c6229783ff57" />
+<img width="450" height="908" alt="create_log" src="https://github.com/user-attachments/assets/132495d2-d047-448f-b90d-723be640f2fd" />
 <h3>Event rand_log(void)</h3>
-<img width="300" height="900" alt="rand_log" src="https://github.com/user-attachments/assets/025ff6c6-20bd-4d7d-bcbf-8887df5b1510" />
+<img width="300" height="900" alt="rand_log" src="https://github.com/user-attachments/assets/d8643c14-3389-45bb-a255-845f76856d24" />
 <h3>int arch2file(Event* buffer, int buff_size)</h3>
-<img width="470" height="1270" alt="arch2file" src="https://github.com/user-attachments/assets/a0098ad5-b095-4487-8e41-faeb7ea8845e" />
+<img width="540" height="1140" alt="arch2file" src="https://github.com/user-attachments/assets/3d17cdb0-b419-474a-8951-5069479c46c0" />
 <h3>int rem_dupl(Event* buffer, int* buff_size)</h3>
-<img width="490" height="1010" alt="rem_dupl" src="https://github.com/user-attachments/assets/2b48c1e9-28d5-4bd8-894e-57d3033fd344" />
+<img width="410" height="1460" alt="rem_dupl" src="https://github.com/user-attachments/assets/da4dc954-e9b5-4e0c-81da-fe095cc12be0" />
 <h3>int check_reg(Event* buffer, int* regulation, const int current)</h3>
-<img width="385" height="710" alt="check_reg" src="https://github.com/user-attachments/assets/7caab9b1-6e57-4679-92e5-68ca1865a857" />
+<img width="390" height="760" alt="check_reg" src="https://github.com/user-attachments/assets/9bb618a0-cf97-4737-8d5c-e5e9bc742d18" />
 <h3>int main(void)</h3>
-<img width="1720" height="2010" alt="main" src="https://github.com/user-attachments/assets/7d121245-fe28-421b-af61-d3047687008e" />
+<img width="1720" height="1950" alt="Archivator" src="https://github.com/user-attachments/assets/d8902e32-8f9d-4411-8798-e9bb97db3278" />
 
 <br>
 
