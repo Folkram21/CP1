@@ -18,7 +18,7 @@ int arch2file(Event* buffer, int buff_size) {
 	strftime(datestr, sizeof(datestr), "%Y-%m-%d_%H-%M-%S", lt);
 	// собираем путь и дату в названии файла
 	char filename[64];
-	snprintf(filename, sizeof(filename), "X:/log_%s.txt", datestr);
+	snprintf(filename, sizeof(filename), "log_%s.txt", datestr);
 
 	file = fopen(filename, "w"); // путь для файла
 
