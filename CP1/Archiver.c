@@ -31,13 +31,17 @@ int main(void) {
 	// проверка ввода
 	if (scanf("%d", &b_size) != 1 || b_size <= 0 || b_size > 1000000) {
 		printf("Ошибка в указании размера. Завершение работы...");
+
+		int c;
+		while ((c = getchar()) != '\n' && c != EOF) {} // очищаем поток
+
 		printf("\nНажмите любую клавишу для завершения работы.");
 		getchar();
 		return 1; // ошибка
 	}
 
 	int c;
-	while ((c = getchar()) != '\n' && c != EOF) {} // очищаем поток
+	while ((c = getchar()) != '\n' && c != EOF) {}
 
 	// поиск % от буфера по регламенту
 	int reg = (int)round((double)b_size / 100.0 * REGULATION);
@@ -91,9 +95,15 @@ int main(void) {
 				char line[100]; // буфер для ввода варианта
 				fgets(line, sizeof(line), stdin); // получаем строку
 
-				// выход
+				// выход и досрочная архивация
 				if (line[0] == 'e') {
-					printf("Завершение ввода.\n");
+					printf("Завершение ввода. Досрочная архивация...\n\n");
+
+					b_size = i; // ограничиваем размер буфера до количества введённых элементов
+
+					rem_dupl(buffer, &b_size); // удаляем дубликаты
+					arch2file(buffer, b_size); // архивируем буфер в файл
+
 					break;
 				}
 
