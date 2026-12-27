@@ -1,13 +1,15 @@
 ﻿#include "archiver_utils.h"
 
 // функция для проверки выполнения регламента
-int check_reg(Event* buffer, int* regulation, const int current) {
+int check_reg(Event* buffer, const int* regulation, int current) {
+
+	int reg = *regulation - 1; // корректировка
 
 	// проверка корректности регламента
-	if (*regulation <= 0)
+	if (reg <= 0)
 		return 2;
 
-	if (current >= *regulation) {
+	if (current >= reg) {
 		printf("\nУсловия регламента архивации выполнены.\n");
 
 		rem_dupl(buffer, regulation); // удаляем дубликаты
