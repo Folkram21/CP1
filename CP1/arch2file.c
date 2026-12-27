@@ -7,6 +7,12 @@
 // архивация в файл
 int arch2file(Event* buffer, int buff_size) {
 
+	// пустой буфер
+	if (buff_size == 0) {
+		printf("Буфер пуст. Отмена процесса архивации...\n");
+		return 1;
+	}
+
 	int save = 0;
 	FILE* file;
 	// работа со временем
@@ -26,18 +32,12 @@ int arch2file(Event* buffer, int buff_size) {
 
 	// проверка успешной работы с файлом
 	if (file == NULL) {
-		printf("Ошибка при создании файла.");
-		return 1; // код ошибки
+		printf("Ошибка при создании файла.\n");
+		return 2; // код ошибки
 	}
 
 	// запись структур в файл архивации
 	for (int i = 0; i < buff_size; i++) {
-
-		// пропуск пустого лога
-		if (buffer[i].node == 0 && buffer[i].connections == 0
-			&& buffer[i].load == 0)
-			continue;
-
 		fprintf(file, "%2s:%2s %d %d %d\n",
 			buffer[i].h, buffer[i].m, buffer[i].node,
 			buffer[i].connections, buffer[i].load);

@@ -82,10 +82,6 @@ int main(void) {
 
 			for (int i = 0; i < b_size; i++) {
 
-				// проверка регламента
-				if (check_reg(buffer, &reg, i) == 0)
-					break;
-
 				printf("Ввод лога[%d] - y/yes\n"
 					"Случайный лог[%d] - r/random\n"
 					"Пропуск лога[%d] - s/skip\n"
@@ -130,6 +126,10 @@ int main(void) {
 					printf("\nНеизвестная команда. Повторите ввод.\n");
 					i--; // остаёмся на той же итерации
 				}
+
+				// проверка регламента
+				if (check_reg(buffer, &reg, i) == 0)
+					break;
 
 				printf("\n");
 			}
