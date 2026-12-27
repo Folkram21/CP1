@@ -82,7 +82,7 @@ int main(void) {
 				if (check_reg(buffer, &reg, i) == 0)
 					break;
 
-				printf("\nВвод лога[%d] - y/yes\n"
+				printf("Ввод лога[%d] - y/yes\n"
 					"Случайный лог[%d] - r/random\n"
 					"Пропуск лога[%d] - s/skip\n"
 					"Завершение ввода - e/exit\n"
@@ -120,6 +120,8 @@ int main(void) {
 					printf("\nНеизвестная команда. Повторите ввод.\n");
 					i--; // остаёмся на той же итерации
 				}
+
+				printf("\n");
 			}
 		}
 
