@@ -40,7 +40,7 @@ int main(void) {
 	while ((c = getchar()) != '\n' && c != EOF) {} // очищаем поток
 
 	// поиск % от буфера по регламенту
-	int reg = (int)round((double)b_size / 100.0 * REGULATION) - 1;
+	int reg = (int)round((double)b_size / 100.0 * REGULATION);
 
 	// берём память для буфера из "кучи"
 	Event* buffer = malloc(sizeof(Event) * b_size);
